@@ -1,0 +1,6 @@
+{
+  "name": "Elemental -- 3D Creator",
+  "description": "3D Creator Portfolio landing page for Elemental",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
