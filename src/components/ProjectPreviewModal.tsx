@@ -116,12 +116,12 @@ export const ProjectPreviewModal: React.FC<ProjectPreviewModalProps> = ({ projec
 
                 {/* Simulated Rendering Container */}
                 <div className="flex-1 flex items-center justify-center py-6 relative">
-                  <div className={`w-full max-w-[340px] aspect-video rounded-xl overflow-hidden transition-all duration-300 relative ${wireframe ? 'border border-cyan-400/50 grayscale opacity-40 scale-[0.98]' : 'shadow-xl'}`}>
+                  <div className={`w-full max-w-[340px] aspect-video rounded-xl overflow-hidden transition-all duration-300 relative bg-[#080808] flex items-center justify-center border border-white/5 ${wireframe ? 'border-cyan-400/50 grayscale opacity-40 scale-[0.98]' : 'shadow-xl'}`}>
                     <img 
                       src={spec.gif} 
                       alt="Production website screenshot" 
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover select-none pointer-events-none"
+                      className="max-h-full max-w-full object-contain select-none pointer-events-none"
                     />
                     
                     {/* Simulated Wireframe overlay */}

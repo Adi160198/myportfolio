@@ -113,42 +113,53 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, totalCards, o
           </div>
         </div>
 
-        {/* Bottom row: Two-column grid */}
+        {/* Bottom row: Two-column grid with dedicated device frames */}
         <div 
           onClick={() => onLiveProjectClick(project.name)}
-          className="flex-1 grid grid-cols-12 gap-4 h-[calc(100%-80.5px)] mt-2 overflow-hidden cursor-pointer"
+          className="flex-1 grid grid-cols-12 gap-4 sm:gap-6 min-h-0 mt-2 overflow-hidden cursor-pointer"
         >
-          {/* Left Column (40%) - hidden on small mobile viewports, shown on tablets and up */}
-          <div className="col-span-5 hidden md:flex flex-col gap-4 h-full">
-            <div className="flex-1 rounded-[30px] sm:rounded-[40px] md:rounded-[50px] overflow-hidden select-none">
-              <img
-                src={project.col1Image1}
-                alt={`${project.name} preview 1`}
-                referrerPolicy="no-referrer"
-                loading="lazy"
-                className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 hover:scale-[1.03]"
-              />
-            </div>
-            <div className="flex-1 rounded-[30px] sm:rounded-[40px] md:rounded-[50px] overflow-hidden select-none">
-              <img
-                src={project.col1Image2}
-                alt={`${project.name} preview 2`}
-                referrerPolicy="no-referrer"
-                loading="lazy"
-                className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 hover:scale-[1.03]"
-              />
+          {/* Left Column (Smartphone Mockup) - hidden on mobile/tablet, shown on desktop (md and up) */}
+          <div className="col-span-12 md:col-span-4 hidden md:flex flex-col h-full justify-center min-h-0">
+            <div className="flex-1 bg-[#121212] rounded-[36px] border border-white/10 p-2.5 flex flex-col shadow-2xl relative select-none min-h-0">
+              {/* Dynamic Island / Camera Notch */}
+              <div className="absolute top-4 left-1/2 -translate-x-1/2 w-20 h-4 bg-black rounded-full z-10 border border-white/5 flex items-center justify-center">
+                <div className="w-1.5 h-1.5 rounded-full bg-blue-950/60 ml-auto mr-2" />
+              </div>
+              {/* Screen Area */}
+              <div className="flex-1 bg-black rounded-[28px] overflow-hidden relative border border-white/5 min-h-0 w-full h-full">
+                <img
+                  src={project.col1Image1}
+                  alt={`${project.name} Mobile View`}
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  className="w-full h-full object-cover object-top transition-all duration-700 grayscale hover:grayscale-0 hover:scale-[1.02] rounded-[24px]"
+                />
+              </div>
             </div>
           </div>
 
-          {/* Right Column (60% on desktop, 100% on mobile) */}
-          <div className="col-span-12 md:col-span-7 h-full rounded-[30px] sm:rounded-[50px] md:rounded-[60px] overflow-hidden select-none">
-            <img
-              src={project.col2Image}
-              alt={`${project.name} master viewport`}
-              referrerPolicy="no-referrer"
-              loading="lazy"
-              className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 hover:scale-[1.03]"
-            />
+          {/* Right Column (Web Browser Mockup) - visible on all devices, full width below md */}
+          <div className="col-span-12 md:col-span-8 flex flex-col h-full justify-center min-h-0">
+            <div className="flex-1 bg-[#121212] rounded-[24px] border border-white/10 overflow-hidden flex flex-col shadow-2xl min-h-0">
+              {/* Browser Header */}
+              <div className="bg-[#181818] px-4 py-2.5 flex items-center border-b border-white/5 select-none shrink-0">
+                <div className="flex gap-1.5">
+                  <div className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
+                </div>
+              </div>
+              {/* Browser Viewport */}
+              <div className="flex-1 bg-[#0a0a0a] p-3 sm:p-5 overflow-hidden relative flex items-center justify-center min-h-0">
+                <img
+                  src={project.col2Image}
+                  alt={`${project.name} Desktop View`}
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  className="w-full h-full object-contain rounded-lg transition-all duration-700 grayscale hover:grayscale-0 hover:scale-[1.01]"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </motion.div>

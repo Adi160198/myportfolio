@@ -10,8 +10,8 @@ interface ServiceItem {
 const SERVICES: ServiceItem[] = [
   {
     number: "01",
-    name: "3D Modeling",
-    description: "Creation of detailed objects, characters, or environments tailored to specific client needs, ideal for games, products, and visualizations."
+    name: "App Development",
+    description: "Building production-ready, performant full-stack web and mobile applications with focus on security, seamless UX, and modern database frameworks."
   },
   {
     number: "02",
